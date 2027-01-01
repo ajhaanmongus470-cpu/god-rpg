@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="God RPG — пиксельная idle RPG с бесконечными волнами, добычей и режимом Бога.">
+  <title>GOD RPG — Idle Realm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="God RPG home"><span class="brand-mark">✦</span><span>GOD<span class="brand-accent"> RPG</span><small>IDLE REALM / SEASON 01</small></span></a>
+      <div class="top-resources">
+        <div class="resource"><span class="resource-icon gold">◆</span><div><small>ЗОЛОТО</small><b id="gold">0</b></div></div>
+        <div class="resource"><span class="resource-icon crystal">◇</span><div><small>КРИСТАЛЛЫ</small><b id="crystals">0</b></div></div>
+        <div class="resource"><span class="resource-icon xp">✧</span><div><small>ОПЫТ</small><b id="xp">0</b></div></div>
+      </div>
+      <button class="god-trigger" id="godOpen">⚡ GOD MODE</button>
+    </header>
+
+    <main>
+      <section class="hero-strip panel">
+        <div class="hero-portrait"><span>⚔</span><i></i></div>
+        <div class="hero-summary"><div class="eyebrow">ПУТЬ ГЕРОЯ <span class="online-dot"></span> АВТОБОЙ АКТИВЕН</div><h1>Странник Бездны <span id="heroLevel">УР. 1</span></h1><div class="xp-track"><div id="xpBar"></div></div><small id="xpText">0 / 100 XP до следующего уровня</small></div>
+        <div class="hero-stats"><div><small>АТАКА</small><b id="statAttack">12</b></div><div><small>СКОРОСТЬ</small><b id="statSpeed">1.0/s</b></div><div><small>КРИТ</small><b id="statCrit">5%</b></div><div><small>ВОЛНА</small><b id="waveTop">1</b></div></div>
+      </section>
+
+      <section class="arena-panel panel">
+        <div class="section-heading"><div><span class="eyebrow">ЗОНА ОХОТЫ / ЛОКАЦИЯ 01</span><h2>Забытые руины</h2></div><div class="wave-chip">ВОЛНА <b id="wave">1</b><span id="bossFlag"></span></div></div>
+        <div class="arena-wrap"><canvas id="arena" width="1000" height="420" aria-label="Боевая арена с героем и противниками"></canvas><div class="arena-overlay"><span>◈ AUTO COMBAT</span><span id="enemyCount">ВРАГОВ: 0</span><span id="combatState">СРАЖЕНИЕ</span></div></div>
+        <div class="arena-footer"><div><span class="live-pulse"></span> БОЕВОЙ ПРОЦЕСС <b id="combatText">Герой ищет цель…</b></div><div class="arena-actions"><button class="secondary-btn" id="pauseBtn">Ⅱ Пауза</button><button class="secondary-btn" id="speedBtn">Скорость x1</button></div></div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel progression">
+          <div class="section-heading"><div><span class="eyebrow">РАЗВИТИЕ ПЕРСОНАЖА</span><h2>Тренировка</h2></div><span class="level-tag">ПОСТОЯННЫЕ УЛУЧШЕНИЯ</span></div>
+          <div id="upgradeList" class="upgrade-list"></div>
+        </section>
+        <section class="panel loot-panel">
+          <div class="section-heading"><div><span class="eyebrow">СОКРОВИЩА БЕЗДНЫ</span><h2>Сундуки</h2></div><span class="chest-total" id="chestCount">0</span></div>
+          <div class="chest-art">▣<span>✦</span></div><p class="muted centered">Открой добычу и найди снаряжение редчайшего ранга.</p>
+          <div class="chest-buttons"><button id="openOne" class="primary-btn">Открыть ×1</button><button id="openTen" class="secondary-btn">Открыть ×10</button></div>
+          <div id="lootResult" class="loot-result">Последняя добыча появится здесь.</div>
+          <div class="rarity-legend"><span>● Обычный</span><span>● Редкий</span><span>● Эпический</span><span>● Легендарный</span><span>● Мифический</span><span>● Божественный</span></div>
+        </section>
+      </div>
+
+      <section class="panel inventory-panel">
+        <div class="section-heading"><div><span class="eyebrow">СНАРЯЖЕНИЕ / КОЛЛЕКЦИЯ</span><h2>Инвентарь</h2></div><div class="inventory-actions"><button class="secondary-btn" id="autoEquip">✦ Надеть лучшее</button><button class="secondary-btn" id="salvage">♢ Распылить лишнее</button></div></div>
+        <div class="equipment-slots" id="equipment"></div>
+        <div class="inventory-list" id="inventory"><div class="empty-state">Пока пусто. Побеждай врагов и открывай сундуки.</div></div>
+      </section>
+      <section class="panel log-panel"><div class="section-heading"><div><span class="eyebrow">ХРОНИКА ПРИКЛЮЧЕНИЯ</span><h2>Журнал событий</h2></div><span class="muted" id="saveStatus">● АВТОСОХРАНЕНИЕ</span></div><div id="log" class="log-list"></div></section>
+    </main>
+    <footer>GOD RPG <span>•</span> Твой путь не заканчивается. <span id="version">BUILD 1.0.0</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="godModal" aria-hidden="true"><section class="god-modal panel" role="dialog" aria-modal="true" aria-labelledby="godTitle"><div class="modal-heading"><div><span class="eyebrow">ROOT ACCESS / ADMINISTRATOR</span><h2 id="godTitle">⚡ ПАНЕЛЬ БОГА</h2></div><button class="close-btn" id="godClose" aria-label="Закрыть">×</button></div><p class="muted">Управление миром. Изменения сохраняются в текущем профиле.</p>
+    <div class="god-grid"><button class="god-action" id="godResources"><b>＋</b><span>Бесконечное богатство<small>+1 000 000 золота / +100 000 кристаллов</small></span></button><button class="god-action" id="godChests"><b>▣</b><span>Божественная добыча<small>+100 божественных сундуков</small></span></button></div>
+    <div class="god-block"><label>МНОЖИТЕЛЬ АВТОФАРМА</label><div class="speed-options"><button data-gspeed="1" class="active">x1</button><button data-gspeed="5">x5</button><button data-gspeed="20">x20</button><button data-gspeed="100">x100</button></div></div>
+    <div class="god-grid"><button class="god-toggle" id="immortalToggle">♜ Бессмертие: ВЫКЛ</button><button class="god-toggle" id="oneShotToggle">☠ Ваншот: ВЫКЛ</button></div>
+    <div class="god-grid"><button class="god-action" id="spawnHorde"><b>☠</b><span>Призвать орду<small>50 противников</small></span></button><button class="god-action" id="spawnBoss"><b>♛</b><span>Призвать босса<small>Элитный противник</small></span></button></div>
+    <div class="god-block"><label for="waveInput">ПЕРЕЙТИ К ВОЛНЕ</label><div class="wave-control"><input id="waveInput" type="number" min="1" max="999999" value="10"><button class="primary-btn" id="setWave">Переместиться</button></div></div>
+    <button class="danger-btn" id="resetGame">↻ Полный сброс прогресса</button>
+    </section></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
